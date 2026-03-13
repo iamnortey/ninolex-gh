@@ -2,6 +2,7 @@
 
 > The open Ghanaian pronunciation dictionary for TTS, LLMs, and AI systems.
 
+[![CI](https://github.com/iamnortey/ninolex-gh/actions/workflows/ci.yml/badge.svg)](https://github.com/iamnortey/ninolex-gh/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.x-blue)
 ![IPA](https://img.shields.io/badge/phonetics-IPA-green)
 ![W3C PLS](https://img.shields.io/badge/export-W3C%20PLS-orange)
