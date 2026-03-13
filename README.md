@@ -1,58 +1,55 @@
 # Ninolex-GH
 
-**The open Ghanaian pronunciation dictionary for TTS, LLMs, and AI systems.**
+> The open Ghanaian pronunciation dictionary for TTS, LLMs, and AI systems.
+
+![Python](https://img.shields.io/badge/Python-3.x-blue)
+![IPA](https://img.shields.io/badge/phonetics-IPA-green)
+![W3C PLS](https://img.shields.io/badge/export-W3C%20PLS-orange)
+![License](https://img.shields.io/badge/license-MIT-blue)
+
+**Machine-readable** · **TTS-ready** · **LLM-friendly** · **Country-scalable**
 
 ---
 
-## Overview
+## What It Does
 
-Ninolex-GH is an open, machine-readable pronunciation dictionary focused on **Ghanaian English and Ghanaian proper nouns**. It provides IPA-based phonetic transcriptions designed to help text-to-speech engines, language models, and educational applications pronounce Ghanaian names, places, foods, and institutions correctly.
+Ninolex-GH provides IPA-based phonetic transcriptions for **Ghanaian English and Ghanaian proper nouns** — names, places, foods, institutions, and public figures that text-to-speech engines consistently mispronounce.
 
-### Use cases
-
-- **Text-to-speech (TTS)** – Upload the PLS export to engines like ElevenLabs for accurate Ghanaian pronunciation
-- **Large language models (LLMs)** – Use the JSON/CSV data to fine-tune or augment pronunciation-aware AI systems
-- **Educational apps** – Build language learning tools with correct Ghanaian phonetics
-- **Ghana-focused products** – Any application that needs to speak or process Ghanaian names properly
-
-### Design principles
-
-- **LLM-friendly** – Easy to consume from AI/ML pipelines
-- **TTS-friendly** – Exportable to W3C PLS (`.pls`) for speech engines
-- **Country-scalable** – Future variants like `Ninolex-NG`, `Ninolex-KE`, etc.
+Upload the PLS export to your TTS engine. Integrate the JSON into your AI pipeline. Get Ghanaian pronunciation right.
 
 ---
 
-## Quick start – TTS / PLS (e.g. ElevenLabs)
+## Who It's For
 
-If you just want to improve Ghanaian pronunciations in a TTS engine:
-
-1. Clone the repository and build the dictionary and PLS export:
-
-   ```bash
-   git clone https://github.com/iamnortey/ninolex-gh.git
-   cd ninolex-gh
-   python3 build/build_dictionary.py
-   python3 build/generate_pls.py
-   ```
-
-2. Upload `exports/ninolex_gh_core.pls` into your TTS engine as a pronunciation dictionary (for example, in an ElevenLabs project dictionary).
-
-3. Attach the dictionary to your Ghana-focused voice or project and generate audio that includes Ghanaian names, places, foods and institutions.
+- **TTS developers** — upload the PLS file to ElevenLabs, AWS Polly, or any W3C PLS-compatible engine
+- **AI/ML engineers** — use JSON/CSV data to improve pronunciation in language models
+- **Educational app builders** — add correct Ghanaian phonetics to language learning tools
+- **Ghana-focused products** — any application that needs to speak or process Ghanaian names properly
 
 ---
 
-## Quick start – Developers (JSON / data)
+## Quick Start — TTS
 
-You can consume Ninolex-GH directly in your applications.
+```bash
+git clone https://github.com/iamnortey/ninolex-gh.git
+cd ninolex-gh
+python3 build/build_dictionary.py
+python3 build/generate_pls.py
+```
 
-### Option 1 – Git submodule
+Upload `exports/ninolex_gh_core.pls` to your TTS engine as a pronunciation dictionary.
+
+---
+
+## Quick Start — Developers
+
+### Git submodule
 
 ```bash
 git submodule add https://github.com/iamnortey/ninolex-gh.git external/ninolex-gh
 ```
 
-Then in a **TypeScript / JavaScript** project:
+### JavaScript / TypeScript
 
 ```javascript
 import dictionary from "./external/ninolex-gh/dist/dictionary/ninolex_gh_dictionary.json";
@@ -61,29 +58,32 @@ console.log(dictionary.length, "entries in Ninolex-GH");
 console.log(dictionary[0].grapheme, "→", dictionary[0].phoneme);
 ```
 
-In **Python**:
+### Python
 
 ```python
 import json
 from pathlib import Path
 
-root = Path(__file__).resolve().parent
-path = root / "external" / "ninolex-gh" / "dist" / "dictionary" / "ninolex_gh_dictionary.json"
-
+path = Path("external/ninolex-gh/dist/dictionary/ninolex_gh_dictionary.json")
 data = json.loads(path.read_text(encoding="utf-8"))
 print(len(data), "entries loaded from Ninolex-GH")
-print(data[0]["grapheme"], "→", data[0]["phoneme"])
 ```
-
-### Option 2 – Direct download
-
-Download the JSON or CSV directly from the repository and integrate into your build process.
 
 ---
 
-## Pronunciation key (IPA subset)
+## Output Formats
 
-Ninolex-GH uses a practical subset of IPA for Ghanaian English. A few important symbols:
+| Format | Path | Use Case |
+|--------|------|----------|
+| **CSV** | `dist/dictionary/ninolex_gh_dictionary.csv` | Spreadsheets, data pipelines |
+| **JSON** | `dist/dictionary/ninolex_gh_dictionary.json` | APIs, applications, ML pipelines |
+| **PLS** | `exports/ninolex_gh_core.pls` | TTS engines (ElevenLabs, AWS Polly) |
+
+---
+
+## Pronunciation Key
+
+Ninolex-GH uses a practical subset of IPA for Ghanaian English:
 
 | Symbol | Meaning | Example |
 |--------|---------|---------|
@@ -94,100 +94,71 @@ Ninolex-GH uses a practical subset of IPA for Ghanaian English. A few important 
 | `tʃ` | Voiceless postalveolar affricate | "church" |
 | `dʒ` | Voiced postalveolar affricate | "judge" |
 | `ˈ` | Primary stress marker | Before the stressed syllable |
-| `.` | Syllable separator | For readability |
 
-For a complete overview of symbols and conventions, see **[IPA_GUIDE.md](IPA_GUIDE.md)**.
+Full symbol reference: [IPA_GUIDE.md](IPA_GUIDE.md)
 
 ---
 
-## Repository structure
+## Data Coverage
 
-```text
-data/
-  core/
-    core_terms.csv           # exams, institutions, foods, slang
-  places/
-    regions.csv              # all 16 regions
-    towns.csv                # capitals and major towns
-    constituencies.csv       # electoral constituencies
-  people/
-    public_figures.csv       # presidents, Big Six, judges, footballers
-    complex_names.csv        # Ghanaian names often mispronounced by TTS
-  sports/
-    football_clubs.csv       # Ghana Premier League clubs
-  education/
-    shs.csv                  # secondary schools and universities
+| Domain | Source | Contents |
+|--------|--------|----------|
+| Core terms | `data/core/core_terms.csv` | Exams, institutions, foods, slang |
+| Regions | `data/places/regions.csv` | All 16 regions |
+| Towns | `data/places/towns.csv` | Capitals and major towns |
+| Constituencies | `data/places/constituencies.csv` | Electoral constituencies |
+| Public figures | `data/people/public_figures.csv` | Presidents, Big Six, judges, footballers |
+| Complex names | `data/people/complex_names.csv` | Names often mispronounced by TTS |
+| Football clubs | `data/sports/football_clubs.csv` | Ghana Premier League |
+| Education | `data/education/shs.csv` | Secondary schools and universities |
 
-build/
-  build_dictionary.py        # merge domain CSVs → unified dictionary
-  generate_pls.py            # compile dictionary → PLS export
-  generate_json.py           # compile dictionary → JSON export
+---
 
-dist/
-  dictionary/
-    ninolex_gh_dictionary.csv    # unified dictionary (auto-generated)
-    ninolex_gh_dictionary.json   # JSON export (auto-generated)
+## Project Structure
 
-exports/
-  ninolex_gh_core.pls        # W3C PLS for TTS engines
-
-tests/
-  validate_ipa.py            # IPA character validation
+```
+data/           # Domain-specific CSV sources (what contributors edit)
+build/          # Build scripts — merge, compile, export
+dist/           # Generated unified dictionary (CSV + JSON)
+exports/        # Generated PLS for TTS engines
+tests/          # IPA validation
 ```
 
----
+**Contributors** edit domain CSVs under `data/`.
+**Consumers** use the unified outputs in `dist/` and `exports/`.
 
-## Dictionary view vs domain sources
-
-**Contributors** edit domain-specific CSV files under `data/` (core terms, places, people, sports, education, etc.).
-
-**Consumers** use the unified dictionary and exports.
-
-The unified dictionary is available as:
-
-- CSV: `dist/dictionary/ninolex_gh_dictionary.csv`
-- JSON: `dist/dictionary/ninolex_gh_dictionary.json`
-- PLS: `exports/ninolex_gh_core.pls`
-
-The unified dictionary is generated by merging all domain CSVs. This lets maintainers organise entries by category while giving downstream users a single, consistent data source.
-
-### Rebuild commands
+### Build Commands
 
 ```bash
-# Build unified dictionary (CSV)
-python3 build/build_dictionary.py
+python3 build/build_dictionary.py   # Merge domain CSVs → unified dictionary
+python3 build/generate_json.py      # Dictionary → JSON export
+python3 build/generate_pls.py       # Dictionary → PLS export for TTS
+```
 
-# Generate JSON export
-python3 build/generate_json.py
+### Validate
 
-# Generate PLS export for TTS
-python3 build/generate_pls.py
+```bash
+python3 tests/validate_ipa.py       # Verify all phonemes use approved IPA characters
 ```
 
 ---
 
-## Quality checks
+## Design Principles
 
-### IPA validation
-
-To verify that all phonemes use only approved IPA characters:
-
-```bash
-python3 tests/validate_ipa.py
-```
-
-This script checks the unified dictionary and reports any entries with invalid characters. See [IPA_GUIDE.md](IPA_GUIDE.md) for the approved symbol set.
+- **LLM-friendly** — easy to consume from AI/ML pipelines
+- **TTS-friendly** — exportable to W3C PLS for speech engines
+- **Country-scalable** — designed for future variants (`Ninolex-NG`, `Ninolex-KE`, etc.)
 
 ---
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on how to propose changes, add new entries, and work with IPA for Ghanaian English.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on proposing changes and working with IPA.
 
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md) for the planned coverage (schools, constituencies, public figures, footballers, and more).
+See [ROADMAP.md](ROADMAP.md) for planned coverage expansion.
 
 ## License
 
-This project is licensed under the MIT License – see [LICENSE](LICENSE) for details.
+MIT — see [LICENSE](LICENSE)
