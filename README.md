@@ -12,15 +12,27 @@
 
 ---
 
-## What It Does
+## What it does
 
 Ninolex-GH provides IPA-based phonetic transcriptions for **Ghanaian English and Ghanaian proper nouns** — names, places, foods, institutions, and public figures that text-to-speech engines consistently mispronounce.
 
 Upload the PLS export to your TTS engine. Integrate the JSON into your AI pipeline. Get Ghanaian pronunciation right.
 
+### Sample entries
+
+```csv
+grapheme,phoneme,category,notes
+WASSCE,ˈwasi,exam,West African Senior School Certificate Examination
+BECE,ˈbiːsiː,exam,Basic Education Certificate Examination
+waakye,ˈwa.tʃe,food,Ghanaian rice and beans dish
+dumsor,ˈdum.sɔ,slang,Power outages
+```
+
+Each entry has a grapheme, IPA phoneme, category, optional alias, and a contextual note. Domain-specific CSVs under `data/` are merged into a unified dictionary by the build pipeline.
+
 ---
 
-## Who It's For
+## Who it's for
 
 - **TTS developers** — upload the PLS file to ElevenLabs, AWS Polly, or any W3C PLS-compatible engine
 - **AI/ML engineers** — use JSON/CSV data to improve pronunciation in language models
